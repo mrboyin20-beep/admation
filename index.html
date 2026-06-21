@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolhan University · Admission</title>
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #eef4fa 0%, #dce8f2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.8rem;
+      animation: bgFade 1s ease;
+    }
+    @keyframes bgFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .portal-card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 56px;
+      box-shadow: 0 40px 80px -16px rgba(0, 30, 50, 0.35), 0 8px 28px rgba(0,0,0,0.06);
+      padding: 2.4rem 2.8rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: all 0.3s ease;
+      animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @media (max-width: 550px) {
+      .portal-card { padding: 1.6rem; border-radius: 32px; }
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid rgba(28, 111, 156, 0.15);
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .header-icon {
+      font-size: 2.2rem;
+      color: #0a3d5e;
+      background: linear-gradient(145deg, #d4e6f5, #b8d2e8);
+      padding: 0.6rem 0.9rem;
+      border-radius: 22px;
+      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.1);
+    }
+    .header h1 {
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      color: #0a2a3f;
+      flex: 1;
+    }
+    .header h1 span { color: #1c6f9c; font-weight: 700; }
+    .whatsapp-badge {
+      background: #25D366;
+      color: white;
+      padding: 0.35rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 8px 16px -6px #25d36660;
+      transition: 0.2s;
+      animation: pulseGlow 2.5s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 8px 16px -6px #25d36660; }
+      50% { box-shadow: 0 8px 24px -2px #25d366b0; }
+      100% { box-shadow: 0 8px 16px -6px #25d36660; }
+    }
+    .subhead {
+      color: #1f4a68;
+      font-weight: 600;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      background: rgba(28, 111, 156, 0.07);
+      padding: 0.3rem 1.4rem;
+      border-radius: 60px;
+      width: fit-content;
+      border: 1px solid rgba(28,111,156,0.1);
+    }
+
+    /* step indicator */
+    .step-badge {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .step-badge span {
+      background: #eef3f8;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1f4970;
+      letter-spacing: 0.3px;
+      transition: 0.25s;
+      border: 1px solid transparent;
+    }
+    .step-badge .active-step {
+      background: #1c6f9c;
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(28,111,156,0.5);
+      border-color: #1c6f9c;
+      transform: scale(1.02);
+    }
+
+    /* sections */
+    .section-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #0b334b;
+      margin: 1.6rem 0 0.9rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-left: 6px solid #1c6f9c;
+      padding-left: 0.9rem;
+    }
+    .section-title i { color: #1c6f9c; font-size: 1.1rem; }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+    @media (max-width: 550px) { .grid-2col { grid-template-columns: 1fr; gap: 0.8rem; } }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .input-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f4460;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .input-group label i { font-size: 0.7rem; color: #3d7b9e; }
+    .input-group input {
+      background: rgba(255,255,255,0.8);
+      border: 1.5px solid #d3dfe9;
+      border-radius: 20px;
+      padding: 0.75rem 1.1rem;
+      font-size: 0.95rem;
+      transition: 0.25s;
+      outline: none;
+      width: 100%;
+      font-weight: 500;
+      color: #0c2d44;
+      backdrop-filter: blur(4px);
+    }
+    .input-group input:focus {
+      border-color: #1c6f9c;
+      box-shadow: 0 0 0 5px rgba(28,111,156,0.12);
+      background: white;
+    }
+    .input-group input::placeholder { color: #a0b9cf; font-weight: 400; }
+
+    /* payment box */
+    .payment-box {
+      background: linear-gradient(145deg, #e1eef9, #cfe0ef);
+      border-radius: 40px;
+      padding: 0.9rem 1.8rem;
+      margin: 1.8rem 0 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(28,111,156,0.2);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.6);
+    }
+    .payment-box .pay-label {
+      font-weight: 700;
+      color: #0b334b;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .payment-box .pay-label i { font-size: 1.8rem; color: #1c6f9c; }
+    .pay-amount {
+      background: #0b2b40;
+      color: white;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 14px -4px #0b2b4070;
+    }
+
+    /* buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 1.8rem;
+    }
+    .btn {
+      border: none;
+      padding: 0.75rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: white;
+      color: #1f4a68;
+      border: 1px solid #c6d7e5;
+      transition: 0.2s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 8px -4px rgba(0,0,0,0.04);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 20px -10px rgba(0,0,0,0.12); }
+    .btn-primary {
+      background: #0a3d5e;
+      color: white;
+      border: 1px solid #0a3d5e;
+      box-shadow: 0 10px 20px -8px #0a3d5e60;
+    }
+    .btn-primary:hover { background: #135d87; }
+    .btn-success {
+      background: #1a7a4c;
+      border-color: #1a7a4c;
+      color: white;
+      box-shadow: 0 10px 20px -8px #1a7a4c60;
+    }
+    .btn-success:hover { background: #24915e; }
+    .btn:disabled { opacity: 0.5; pointer-events: none; filter: grayscale(0.3); }
+
+    #paymentStatus {
+      margin-top: 1.2rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      background: #eef4fa;
+      display: inline-block;
+      width: 100%;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0,0,0,0.02);
+      transition: 0.3s;
+    }
+    .whatsapp-msg {
+      margin-top: 0.8rem;
+      background: #daf1e4;
+      border-radius: 40px;
+      padding: 0.6rem 1.4rem;
+      color: #0b4a2e;
+      display: none;
+      font-weight: 600;
+      border-left: 6px solid #25D366;
+      animation: fadeSlide 0.4s ease;
+    }
+    .whatsapp-msg.show { display: flex; align-items: center; gap: 0.6rem; }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateX(-10px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .footnote {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      color: #3c6380;
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding-top: 1.2rem;
+    }
+    .footnote i { color: #1c6f9c; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="portal-card">
+  <!-- header -->
+  <div class="header">
+    <i class="fas fa-university header-icon"></i>
+    <h1>Kolhan <span>Admission</span></h1>
+    <span class="whatsapp-badge"><i class="fab fa-whatsapp"></i> 9288678795</span>
+  </div>
+  <div class="subhead">
+    <i class="fas fa-chevron-circle-right"></i> UG Admission · Kolhan University Chaibasa
+  </div>
+
+  <!-- step indicator -->
+  <div class="step-badge">
+    <span class="active-step"><i class="fas fa-check-circle"></i> 1. Details</span>
+    <span><i class="fas fa-credit-card"></i> 2. Payment</span>
+    <span><i class="fas fa-file-alt"></i> 3. Documents</span>
+  </div>
+
+  <form id="admissionForm">
+    <!-- personal & parent (bilingual) -->
+    <div class="section-title"><i class="fas fa-user-graduate"></i> Student & Parent</div>
+    <div class="grid-2col">
+      <div class="input-group"><label><i class="fas fa-user"></i> Student (English)</label><input type="text" id="studentNameEN" placeholder="e.g. Rahul Kumar"></div>
+      <div class="input-group"><label><i class="fas fa-user"></i> Student (हिंदी)</label><input type="text" id="studentNameHI" placeholder="राहुल कुमार"></div>
+      <div class="input-group"><label><i class="fas fa-user-friends"></i> Father (English)</label><input type="text" id="fatherName" placeholder="Father name"></div>
+      <div class="input-group"><label><i class="fas fa-user-friends"></i> Mother (English)</label><input type="text" id="motherName" placeholder="Mother name"></div>
+      <div class="input-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="emailId" placeholder="student@example.com"></div>
+      <div class="input-group"><label><i class="fas fa-phone-alt"></i> Phone</label><input type="tel" id="phoneNumber" placeholder="9876543210"></div>
+    </div>
+
+    <!-- payment -->
+    <div class="payment-box">
+      <span class="pay-label"><i class="fas fa-rupee-sign"></i> Application fee</span>
+      <span class="pay-amount">₹50</span>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+      <button type="button" class="btn btn-primary" id="payNowBtn"><i class="fas fa-credit-card"></i> Pay with Razorpay</button>
+      <button type="button" class="btn btn-success" id="simulateSuccessBtn"><i class="fas fa-check-circle"></i> Simulate Payment</button>
+    </div>
+
+    <div id="paymentStatus"><i class="fas fa-info-circle"></i> Awaiting payment</div>
+    <div id="whatsappMsg" class="whatsapp-msg"><i class="fab fa-whatsapp"></i> Payment success! Data saved & WhatsApp notification sent to 9288678795</div>
+  </form>
+
+  <div class="footnote">
+    <i class="fas fa-shield-alt"></i> All data stored securely via Firebase · document upload link shared after payment
+  </div>
+</div>
+
+<!-- Firebase & Razorpay SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+  (function() {
+    // ---------- Firebase config (demo) ----------
+    const firebaseConfig = {
+      apiKey: "AIzaSyDummyKeyForDemoOnly123456789",
+      authDomain: "demo-project.firebaseapp.com",
+      databaseURL: "https://demo-project-default-rtdb.firebaseio.com/",
+      projectId: "demo-project",
+      storageBucket: "demo-project.appspot.com",
+      messagingSenderId: "123456789012",
+      appId: "1:123456789012:web:abcdef123456"
+    };
+    let database;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      database = firebase.database();
+      console.log("Firebase initialized (demo)");
+    } catch (e) {
+      console.warn("Firebase init issue (demo mode):", e);
+      database = { ref: () => ({ push: (data) => console.log("FIREBASE PUSH:", data) }) };
+    }
+
+    // ---------- DOM refs ----------
+    const studentEN = document.getElementById('studentNameEN');
+    const studentHI = document.getElementById('studentNameHI');
+    const fatherName = document.getElementById('fatherName');
+    const motherName = document.getElementById('motherName');
+    const emailId = document.getElementById('emailId');
+    const phoneNumber = document.getElementById('phoneNumber');
+    const payBtn = document.getElementById('payNowBtn');
+    const simulateBtn = document.getElementById('simulateSuccessBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const paymentStatus = document.getElementById('paymentStatus');
+    const whatsappMsg = document.getElementById('whatsappMsg');
+
+    // ---------- get form data ----------
+    function getFormData() {
+      return {
+        studentNameEN: studentEN.value.trim(),
+        studentNameHI: studentHI.value.trim(),
+        fatherName: fatherName.value.trim(),
+        motherName: motherName.value.trim(),
+        email: emailId.value.trim(),
+        phone: phoneNumber.value.trim(),
+        amount: 50,
+        timestamp: new Date().toISOString()
+      };
+    }
+
+    // ---------- save to Firebase ----------
+    function saveToFirebase(data) {
+      return new Promise((resolve, reject) => {
+        try {
+          const ref = database.ref('admissions');
+          ref.push(data, (error) => {
+            if (error) reject(error);
+            else resolve(true);
+          });
+        } catch (e) { reject(e); }
+      });
+    }
+
+    // ---------- WhatsApp notification (simulated) ----------
+    function sendWhatsAppNotification(data) {
+      console.log('📱 WhatsApp to 9288678795:', data);
+      paymentStatus.innerHTML = `<i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp notification sent to 9288678795`;
+      return true;
+    }
+
+    // ---------- Razorpay trigger ----------
+    function triggerRazorpay(successCallback, failCallback) {
+      const options = {
+        key: "rzp_live_T4LKvIEGXkdiMM", // replace with your live/test key
+        amount: 50,
+        currency: "INR",
+        name: "Kolhan Admission",
+        description: "UG Application Fee",
+        image: "https://kolhanuniversity.ac.in/favicon.ico",
+        prefill: {
+          name: studentEN.value || "Student",
+          email: emailId.value || "student@example.com",
+          contact: phoneNumber.value || "9999999999"
+        },
+        theme: { color: "#0a3d5e" },
+        handler: function(response) {
+          if (response.razorpay_payment_id) successCallback(response);
+          else failCallback("Payment failed: no payment id");
+        },
+        modal: { ondismiss: function() { failCallback("Payment modal closed"); } }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    // ---------- handle payment success ----------
+    async function handlePaymentSuccess(paymentResponse) {
+      const formData = getFormData();
+      formData.paymentId = paymentResponse?.razorpay_payment_id || 'SIM_'+Date.now();
+      formData.paymentStatus = 'success';
+      try {
+        await saveToFirebase(formData);
+        paymentStatus.innerHTML = `<i class="fas fa-check-circle" style="color:#1a7a4c;"></i> Payment successful! Data saved.`;
+        whatsappMsg.classList.add('show');
+        sendWhatsAppNotification(formData);
+        document.querySelector('.footnote').innerHTML = `<i class="fas fa-cloud-upload-alt"></i> ✅ Payment confirmed. <a href="#" style="color:#0a3d5e;font-weight:600;">Upload documents here</a> (link sent via WhatsApp)`;
+      } catch (e) {
+        paymentStatus.innerHTML = `<i class="fas fa-exclamation-triangle" style="color:#b34a1c;"></i> Payment success but data save error: ${e.message}`;
+      }
+    }
+
+    function handlePaymentFail(reason) {
+      paymentStatus.innerHTML = `<i class="fas fa-times-circle" style="color:#b33c3c;"></i> Payment not successful: ${reason || 'try again'}`;
+      whatsappMsg.classList.remove('show');
+    }
+
+    // ---------- event listeners ----------
+    payBtn.addEventListener('click', function() {
+      if (!studentEN.value.trim() || !emailId.value.trim() || !phoneNumber.value.trim()) {
+        paymentStatus.innerHTML = `<i class="fas fa-exclamation-circle"></i> Please fill Student, Email & Phone.`;
+        return;
+      }
+      paymentStatus.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Opening payment gateway...`;
+      triggerRazorpay(
+        (resp) => handlePaymentSuccess(resp),
+        (reason) => handlePaymentFail(reason)
+      );
+    });
+
+    simulateBtn.addEventListener('click', async function() {
+      if (!studentEN.value.trim() || !emailId.value.trim()) {
+        paymentStatus.innerHTML = `<i class="fas fa-exclamation-circle"></i> Fill student name & email first.`;
+        return;
+      }
+      const fakeResponse = { razorpay_payment_id: 'SIM_'+Math.random().toString(36).substr(2,8) };
+      await handlePaymentSuccess(fakeResponse);
+    });
+
+    resetBtn.addEventListener('click', function() {
+      studentEN.value = ''; studentHI.value = ''; fatherName.value = ''; motherName.value = '';
+      emailId.value = ''; phoneNumber.value = '';
+      paymentStatus.innerHTML = `<i class="fas fa-info-circle"></i> Form reset`;
+      whatsappMsg.classList.remove('show');
+      document.querySelector('.footnote').innerHTML = `<i class="fas fa-shield-alt"></i> All data stored securely via Firebase · document upload link shared after payment`;
+    });
+  })();
+</script>
+</body>
+</html>
